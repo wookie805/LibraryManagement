@@ -1,0 +1,34 @@
+﻿@page "/login"
+@inject IUserService UserService
+@inject NavigationManager Nav
+
+<h3>Login</h3>
+
+<input @bind="email" placeholder="Email" />
+<br />
+<input @bind="password" type="password" placeholder="Password" />
+<br />
+<button @onclick="HandleLogin">Login</button>
+
+<p>@message</p>
+
+@code {
+    private string email;
+    private string password;
+    private string message;
+
+    private async Task HandleLogin()
+    {
+        var user = await UserService.Login(email, password);
+
+        if (user != null)
+        {
+            message = "Login successful!";
+            Nav.NavigateTo("/Home");
+        }
+        else
+        {
+            message = "Invalid email or password.";
+        }
+    }
+}
